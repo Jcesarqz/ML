@@ -11,6 +11,7 @@ use App\Http\Controllers\CollaboratorsController;
 use App\Http\Controllers\CollaboratorController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\LocationController;
+use App\Http\Controllers\RequestController;
 
 Route::get('/', function () {
     return redirect()->route('simulator.index');
@@ -85,5 +86,9 @@ Route::prefix('ubicacion')->group(function () {
 Route::get('/config/ubigeo', [ConfigController::class, 'ubigeo'])->name('config.ubigeo');
 Route::post('/config/ubigeo/import', [LocationController::class, 'importFromCsvText'])->name('config.ubigeo.import');
 
-// Solicitudes (deshabilitado)
+// Solicitudes
+Route::prefix('solicitud')->name('requests.')->group(function(){
+    Route::get('/', [RequestController::class, 'create'])->name('create');
+    Route::post('/', [RequestController::class, 'store'])->name('store');
+});
 

@@ -27,7 +27,7 @@
             <a href="#" class="menu-item disabled">
                 <span class="icon">💸</span><span>Pagos</span>
             </a>
-            <a href="#" class="menu-item disabled">
+            <a href="{{ route('requests.create') }}" class="menu-item {{ request()->routeIs('requests.*') ? 'active' : '' }}">
                 <span class="icon">📝</span><span>Solicitud</span>
             </a>
             <a href="#" class="menu-item disabled">

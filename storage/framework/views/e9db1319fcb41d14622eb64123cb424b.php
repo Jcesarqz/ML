@@ -1,4 +1,3 @@
-ï»¿
 <?php $__env->startSection('title','Clientes'); ?>
 <?php $__env->startSection('content'); ?>
 <div class="cards single">
@@ -122,21 +121,21 @@
             <label for="cl_sexo">Sexo</label>
             <select id="cl_sexo" name="sexo">
               <option value="">Seleccionar</option>
-              <option>VarÃ³n</option>
+              <option>Varón</option>
               <option>Mujer</option>
               <option>Otro</option>
             </select>
           </div>
 
           <div class="form-group">
-            <label for="cl_sbs">CalificaciÃ³n SBS</label>
+            <label for="cl_sbs">Calificación SBS</label>
             <select id="cl_sbs" name="sbs">
               <option value="">Elegir</option>
               <option>Normal</option>
               <option>CPP</option>
               <option>Deficiente</option>
               <option>Dudoso</option>
-              <option>PÃ©rdida</option>
+              <option>Pérdida</option>
             </select>
           </div>
           <div class="form-group">
@@ -147,7 +146,7 @@
             </select>
           </div>
           <div class="form-group" style="grid-column:1 / span 3;">
-            <label for="cl_dir">DirecciÃ³n</label>
+            <label for="cl_dir">Dirección</label>
             <textarea id="cl_dir" name="direccion" rows="2"></textarea>
           </div>
           <div class="form-group">
@@ -155,10 +154,10 @@
             <textarea id="cl_ref" name="referencia" rows="2"></textarea>
           </div>
           <div class="form-group" style="grid-column:1 / -1;">
-            <label for="cl_ub">UbicaciÃ³n</label>
+            <label for="cl_ub">Ubicación</label>
             <input type="text" id="cl_ub" name="ubicacion" placeholder="lat,lng" />
             <small>Click en el mapa para fijar coordenadas.</small>
-            <div id="client-map" style="height:260px; margin-top:8px; border-radius:6px; overflow:hidden; background:#111"></div>
+            <div id="client-map" style="height:260px; margin-top:8px; border-radius:6px; overflow:hidden; background:#eaeaea"></div>
           </div>
         </div>
       </form>
@@ -175,6 +174,7 @@
 <script>window.GMAPS_KEY = "<?php echo e(env('GOOGLE_MAPS_KEY', '')); ?>";</script>
 <script src="<?php echo e(asset('js/clients.js')); ?>" defer></script>
 <?php $__env->stopPush(); ?>
+
 
 
 <?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\xampp\htdocs\ML\resources\views/collaborators/client_provider.blade.php ENDPATH**/ ?>
