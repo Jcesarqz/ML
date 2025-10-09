@@ -170,5 +170,6 @@
 @endpush
 
 @push('scripts')
+<script src="{{ asset('js/clients.js') }}" defer></script>
 @endpush
 

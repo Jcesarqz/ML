@@ -14,9 +14,15 @@ class Collaborator extends Model
         'agencia',
         'cargo',
         'dni',
+        'ruc',
         'telefono',
         'email',
+        'sexo',
+        'direccion',
+        'referencia',
+        'perfil',
+        'nombre',
+        'apellido',
         'estado',
     ];
 }
-
