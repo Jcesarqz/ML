@@ -81,7 +81,8 @@
       prestamo: {
         importe: $('#pr_importe').value, periodo: $('#pr_periodo').value, plazo: $('#pr_plazo').value, gracia: $('#pr_gracia').value,
         tasa: $('#pr_tasa').value, cuota: $('#pr_cuota').value, total: $('#pr_total').value, moneda: $('#pr_moneda').value,
-        inicio: $('#pr_ini').value, ultima: $('#pr_ult').value, cuota_protegida: $('#pr_cuota_protegida').checked,
+        inicio: $('#pr_ini').value, ultima: $('#pr_ult').value,
+        cuota_protegida: (document.querySelector('input[name="pr_cuota_protegida"]:checked')?.value === 'SI'),
         seg_desgravamen: $('#pr_seguro_des').value, seg_cuota: $('#pr_seguro_cuota').value, tea: $('#pr_tea').value, tcea: $('#pr_tcea').value
       },
       fiador: {
@@ -96,4 +97,3 @@
   }
   $('#btn-enviar')?.addEventListener('click', (e)=> { e.preventDefault(); enviar(); });
 })();
-
