@@ -26,18 +26,33 @@
 
   let state = { page: 1, pageSize: parseInt(pageSizeEl?.value || '10', 10), search: '', tipo: 'Cliente' };
   let editingId = null;
-  let gmap = null, gmarker = null, mapReady = false;
+  let gmap = null, gmarker = null;
+  let lmap = null, lmarker = null; // Leaflet fallback
 
   function loadGmaps(){
     return new Promise((resolve) => {
-      if (window.google && window.google.maps) return resolve();
+      if (window.google && window.google.maps) return resolve('google');
       const key = window.GMAPS_KEY;
-      if (!key) return resolve(); // sin key, se omite mapa
+      if (!key) return resolve('leaflet'); // sin key, usaremos Leaflet
       const cb = 'initGMap_'+Date.now();
-      window[cb] = () => resolve();
+      window[cb] = () => resolve('google');
       const s = document.createElement('script');
       s.src = `https://maps.googleapis.com/maps/api/js?key=${key}&callback=${cb}`;
-      s.async = true; s.defer = true; s.onerror = () => resolve();
+      s.async = true; s.defer = true; s.onerror = () => resolve('leaflet');
+      document.head.appendChild(s);
+    });
+  }
+
+  function loadLeaflet(){
+    return new Promise((resolve) => {
+      if (window.L && typeof window.L.map === 'function') return resolve();
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      document.head.appendChild(link);
+      const s = document.createElement('script');
+      s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      s.async = true; s.defer = true; s.onload = () => resolve(); s.onerror = () => resolve();
       document.head.appendChild(s);
     });
   }
@@ -45,32 +60,24 @@
   function ensureMap(){
     if (!mapEl || !(window.google && window.google.maps)) return;
     if (gmap) return;
-    const styledMap = new google.maps.StyledMapType([
-      {elementType:'geometry', stylers:[{color:'#1d2c4d'}]},
-      {elementType:'labels.text.fill', stylers:[{color:'#8ec3b9'}]},
-      {elementType:'labels.text.stroke', stylers:[{color:'#1a3646'}]},
-      {featureType:'administrative.country', elementType:'geometry.stroke', stylers:[{color:'#4b6878'}]},
-      {featureType:'landscape.natural', elementType:'geometry', stylers:[{color:'#023e58'}]},
-      {featureType:'poi', elementType:'geometry', stylers:[{color:'#283d6a'}]},
-      {featureType:'road', elementType:'geometry', stylers:[{color:'#304a7d'}]},
-      {featureType:'water', elementType:'geometry', stylers:[{color:'#0e1626'}]},
-      {featureType:'water', elementType:'labels.text.fill', stylers:[{color:'#4e6d70'}]},
-    ], {name:'Dark'});
+    // Default light theme map (sin estilos oscuros)
     gmap = new google.maps.Map(mapEl, { center:{lat:-12.0464,lng:-77.0428}, zoom:12, mapTypeControl:false, streetViewControl:false, fullscreenControl:false });
-    gmap.mapTypes.set('styled_map', styledMap);
-    gmap.setMapTypeId('styled_map');
     gmarker = new google.maps.Marker({ map: gmap, draggable:false });
     gmap.addListener('click', (e)=> {
       setLatLng(e.latLng.lat(), e.latLng.lng());
     });
-    mapReady = true;
   }
 
   function setLatLng(lat, lng){
     const pos = {lat: Number(lat), lng: Number(lng)};
-    if (!gmap || !gmarker) return;
-    gmarker.setPosition(pos);
-    gmap.setCenter(pos);
+    if (gmap && gmarker){
+      gmarker.setPosition(pos);
+      gmap.setCenter(pos);
+    }
+    if (lmap){
+      if (!lmarker) lmarker = L.marker([pos.lat, pos.lng]).addTo(lmap); else lmarker.setLatLng([pos.lat, pos.lng]);
+      lmap.setView([pos.lat, pos.lng], lmap.getZoom() || 12);
+    }
     document.getElementById('cl_ub').value = `${pos.lat.toFixed(6)},${pos.lng.toFixed(6)}`;
   }
 
@@ -205,12 +212,29 @@
     }
     modal.classList.add('open');
     // inicializar mapa al abrir modal
-    loadGmaps().then(() => {
-      ensureMap();
-      if (gmap){
-        const ub = parseUbicacion(document.getElementById('cl_ub').value);
-        if (ub) setLatLng(ub.lat, ub.lng);
-        setTimeout(()=> { if (window.google && google.maps) google.maps.event.trigger(gmap,'resize'); }, 150);
+    loadGmaps().then(async (which) => {
+      if (which === 'google') {
+        ensureMap();
+        if (gmap){
+          const ub = parseUbicacion(document.getElementById('cl_ub').value);
+          if (ub) setLatLng(ub.lat, ub.lng);
+          setTimeout(()=> { if (window.google && google.maps) google.maps.event.trigger(gmap,'resize'); }, 150);
+        }
+      } else {
+        await loadLeaflet();
+        if (mapEl && window.L){
+          if (!lmap){
+            lmap = L.map(mapEl, { center: [-12.0464, -77.0428], zoom: 12, zoomControl: true });
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+              attribution: '&copy; OpenStreetMap &copy; CARTO',
+              subdomains: 'abcd', maxZoom: 19
+            }).addTo(lmap);
+            lmap.on('click', (e)=> setLatLng(e.latlng.lat, e.latlng.lng));
+          }
+          const ub = parseUbicacion(document.getElementById('cl_ub').value) || {lat:-12.0464,lng:-77.0428};
+          setLatLng(ub.lat, ub.lng);
+          setTimeout(()=> { if (lmap) lmap.invalidateSize(); }, 150);
+        }
       }
     });
   }

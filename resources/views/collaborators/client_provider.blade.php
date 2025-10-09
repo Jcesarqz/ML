@@ -1,4 +1,4 @@
-锘緻extends('layouts.app')
+@extends('layouts.app')
 @section('title','Clientes')
 @section('content')
 <div class="cards single">
@@ -122,21 +122,21 @@
             <label for="cl_sexo">Sexo</label>
             <select id="cl_sexo" name="sexo">
               <option value="">Seleccionar</option>
-              <option>Var贸n</option>
+              <option>Var髇</option>
               <option>Mujer</option>
               <option>Otro</option>
             </select>
           </div>
 
           <div class="form-group">
-            <label for="cl_sbs">Calificaci贸n SBS</label>
+            <label for="cl_sbs">Calificaci髇 SBS</label>
             <select id="cl_sbs" name="sbs">
               <option value="">Elegir</option>
               <option>Normal</option>
               <option>CPP</option>
               <option>Deficiente</option>
               <option>Dudoso</option>
-              <option>P茅rdida</option>
+              <option>P閞dida</option>
             </select>
           </div>
           <div class="form-group">
@@ -147,7 +147,7 @@
             </select>
           </div>
           <div class="form-group" style="grid-column:1 / span 3;">
-            <label for="cl_dir">Direcci贸n</label>
+            <label for="cl_dir">Direcci髇</label>
             <textarea id="cl_dir" name="direccion" rows="2"></textarea>
           </div>
           <div class="form-group">
@@ -155,10 +155,10 @@
             <textarea id="cl_ref" name="referencia" rows="2"></textarea>
           </div>
           <div class="form-group" style="grid-column:1 / -1;">
-            <label for="cl_ub">Ubicaci贸n</label>
+            <label for="cl_ub">Ubicaci髇</label>
             <input type="text" id="cl_ub" name="ubicacion" placeholder="lat,lng" />
             <small>Click en el mapa para fijar coordenadas.</small>
-            <div id="client-map" style="height:260px; margin-top:8px; border-radius:6px; overflow:hidden; background:#111"></div>
+            <div id="client-map" style="height:260px; margin-top:8px; border-radius:6px; overflow:hidden; background:#eaeaea"></div>
           </div>
         </div>
       </form>
@@ -175,4 +175,5 @@
 <script>window.GMAPS_KEY = "{{ env('GOOGLE_MAPS_KEY', '') }}";</script>
 <script src="{{ asset('js/clients.js') }}" defer></script>
 @endpush
+
 

@@ -156,7 +156,9 @@
           </div>
           <div class="form-group" style="grid-column:1 / -1;">
             <label for="cl_ub">Ubicación</label>
-            <input type="text" id="cl_ub" name="ubicacion" placeholder="lat,lng o Dirección" />
+            <input type="text" id="cl_ub" name="ubicacion" placeholder="lat,lng" />
+            <small>Click en el mapa para fijar coordenadas.</small>
+            <div id="client-map" style="height:260px; margin-top:8px; border-radius:6px; overflow:hidden; background:#111"></div>
           </div>
         </div>
       </form>
@@ -170,6 +172,7 @@
 <?php $__env->stopPush(); ?>
 
 <?php $__env->startPush('scripts'); ?>
+<script>window.GMAPS_KEY = "<?php echo e(env('GOOGLE_MAPS_KEY', '')); ?>";</script>
 <script src="<?php echo e(asset('js/clients.js')); ?>" defer></script>
 <?php $__env->stopPush(); ?>
 
