@@ -1,63 +1,62 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 @section('title','Solicitud')
 @section('content')
 <div class="cards single">
   <div class="card">
     <div class="card-header" style="background:#3e4e87;color:#fff">Registro de Solicitud</div>
     <div class="card-body">
-      <div class="form-grid" style="grid-template-columns:1fr 1fr 1fr 1fr; row-gap:12px;">
+            <div class="form-grid" style="grid-template-columns:1fr; row-gap:12px;">
         <div class="form-group" style="grid-column:1 / -1;">
-          <strong>Solicitud de Préstamo Nº</strong>
-          <span id="sol-num"># nuevo</span>
+          <strong>SOLICITUD DE PRÉSTAMO Nº</strong>
+          <a href="#" id="sol-num" style="margin-left:6px; color:#2f54eb; text-decoration:underline;"># 1</a>
         </div>
-        <div class="form-group" style="grid-column:1 / span 2;">
-          <label>Tipo de Préstamo</label>
-          <div>
+
+        <div class="form-group" style="grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label style="font-weight:600;">Tipo de Préstamo:</label>
             <label><input type="radio" name="tipo" value="Nuevo" checked> Nuevo</label>
-            <label style="margin-left:12px"><input type="radio" name="tipo" value="Renovación"> Renovación</label>
+            <label style="margin-left:6px"><input type="radio" name="tipo" value="Renovación"> Renovación</label>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label style="font-weight:600;">Fecha de Solicitud:</label>
+            <input type="date" id="sol-fecha" />
           </div>
         </div>
-        <div class="form-group" style="grid-column:3 / -1;">
-          <label>Fecha de Solicitud</label>
-          <input type="date" id="sol-fecha" />
-        </div>
 
-        <div class="form-group" style="grid-column:1 / -1;">
-          <label>Modalidad</label>
+        <div class="form-group" style="grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+          <label style="font-weight:600;">Modalidad:</label>
           <label><input type="radio" name="modalidad" value="Clásico" checked> Clásico</label>
-          <label style="margin-left:10px"><input type="radio" name="modalidad" value="Convenio"> Convenio</label>
-          <label style="margin-left:10px"><input type="radio" name="modalidad" value="PM Compra de Deuda"> PM Compra de Deuda</label>
-          <label style="margin-left:10px"><input type="radio" name="modalidad" value="Otro"> Otro</label>
+          <label><input type="radio" name="modalidad" value="Convenio"> Convenio</label>
+          <label><input type="radio" name="modalidad" value="PM Compra de Deuda"> PM Compra de Deuda</label>
+          <label><input type="radio" name="modalidad" value="Otro"> Otro</label>
         </div>
 
         <div class="form-group" style="grid-column:1 / -1;">
-          <label>Buscar al cliente</label>
+          <label style="font-weight:600;">Buscar al cliente</label>
           <div style="display:flex; gap:8px;">
             <input type="text" id="buscar-cliente" class="input" placeholder="DNI, nombres y apellidos" style="flex:1" />
             <button id="btn-buscar-cliente" class="btn btn-primary">Buscar</button>
           </div>
         </div>
-      </div>
-
-      <div class="section" style="margin-top:18px;">
+      </div><div class="section" style="margin-top:18px;">
         <div class="section-title" style="background:#e6f4ef; padding:8px 10px; border-radius:6px;">1. Datos del Titular</div>
         <div class="form-grid" style="grid-template-columns:repeat(3,1fr);">
           <div class="form-group"><input type="text" id="ti_nombre" placeholder="Nombres y Apellidos"></div>
-          <div class="form-group"><input type="text" id="ti_dni" placeholder="N° Documento de identidad"></div>
-          <div class="form-group"><input type="text" id="ti_ruc" placeholder="N° de RUC"></div>
+          <div class="form-group"><input type="text" id="ti_dni" placeholder="NÂ° Documento de identidad"></div>
+          <div class="form-group"><input type="text" id="ti_ruc" placeholder="NÂ° de RUC"></div>
 
-          <div class="form-group"><input type="text" id="ti_sbs" placeholder="Condición SBS"></div>
-          <div class="form-group"><input type="text" id="ti_cony" placeholder="Cónyuge"></div>
+          <div class="form-group"><input type="text" id="ti_sbs" placeholder="CondiciÃ³n SBS"></div>
+          <div class="form-group"><input type="text" id="ti_cony" placeholder="CÃ³nyuge"></div>
           <div class="form-group" style="display:flex; gap:10px; align-items:center;">
             <label><input type="radio" name="pareja" value="Con pareja"> Con pareja</label>
             <label><input type="radio" name="pareja" value="Sin pareja" checked> Sin pareja</label>
           </div>
 
-          <div class="form-group"><input type="text" id="ti_tel1" placeholder="Teléfono Personal"></div>
-          <div class="form-group"><input type="text" id="ti_tel2" placeholder="Teléfono Personal"></div>
-          <div class="form-group"><input type="email" id="ti_email" placeholder="Correo electrónico"></div>
+          <div class="form-group"><input type="text" id="ti_tel1" placeholder="TelÃ©fono Personal"></div>
+          <div class="form-group"><input type="text" id="ti_tel2" placeholder="TelÃ©fono Personal"></div>
+          <div class="form-group"><input type="email" id="ti_email" placeholder="Correo electrÃ³nico"></div>
 
-          <div class="form-group" style="grid-column:1 / -1;"><textarea id="ti_dir" rows="2" placeholder="Dirección"></textarea></div>
+          <div class="form-group" style="grid-column:1 / -1;"><textarea id="ti_dir" rows="2" placeholder="DirecciÃ³n"></textarea></div>
           <div class="form-group"><select id="ti_dist"><option value="">Distrito</option></select></div>
           <div class="form-group"><select id="ti_prov"><option value="">Provincia</option></select></div>
           <div class="form-group"><select id="ti_depa"><option value="">Departamento</option></select></div>
@@ -68,20 +67,20 @@
       </div>
 
       <div class="section" style="margin-top:18px;">
-        <div class="section-title" style="background:#e6f1f6; padding:8px 10px; border-radius:6px;">2. Datos del Préstamo/Renovación</div>
+        <div class="section-title" style="background:#e6f1f6; padding:8px 10px; border-radius:6px;">2. Datos del PrÃ©stamo/RenovaciÃ³n</div>
         <div class="form-grid" style="grid-template-columns:repeat(4,1fr);">
           <div class="form-group"><input type="number" id="pr_importe" step="0.01" placeholder="Importe Solicitado (S/)"></div>
           <div class="form-group"><select id="pr_periodo"><option>Diario</option><option>Semanal</option><option>Quincenal</option><option selected>Mensual</option></select></div>
           <div class="form-group"><input type="number" id="pr_plazo" placeholder="Plazo"></div>
-          <div class="form-group"><input type="number" id="pr_gracia" placeholder="Días/periodo de gracias"></div>
+          <div class="form-group"><input type="number" id="pr_gracia" placeholder="DÃ­as/periodo de gracias"></div>
 
-          <div class="form-group"><input type="number" id="pr_tasa" step="0.01" placeholder="Tasa de interés (% anual)"></div>
+          <div class="form-group"><input type="number" id="pr_tasa" step="0.01" placeholder="Tasa de interÃ©s (% anual)"></div>
           <div class="form-group"><input type="number" id="pr_cuota" step="0.01" placeholder="Cuota individual" disabled></div>
           <div class="form-group"><input type="number" id="pr_total" step="0.01" placeholder="Total a pagar" disabled></div>
           <div class="form-group"><input type="text" id="pr_moneda" placeholder="Moneda (S/)"></div>
 
           <div class="form-group"><input type="date" id="pr_ini" placeholder="Fecha inicio de pago"></div>
-          <div class="form-group"><input type="date" id="pr_ult" placeholder="Última fecha de pago"></div>
+          <div class="form-group"><input type="date" id="pr_ult" placeholder="Ãšltima fecha de pago"></div>
           <div class="form-group"><label><input type="checkbox" id="pr_cuota_protegida"> Cuota Protegida</label></div>
           <div class="form-group"></div>
 
@@ -100,13 +99,13 @@
         <div class="form-grid" style="grid-template-columns:repeat(3,1fr);">
           <div class="form-group"><input type="text" id="fi_nombre" placeholder="Nombres y Apellidos"></div>
           <div class="form-group">
-            <label>Renovación del Préstamo</label>
+            <label>RenovaciÃ³n del PrÃ©stamo</label>
             <label><input type="radio" name="fi_renov" value="SI"> SI</label>
             <label style="margin-left:10px"><input type="radio" name="fi_renov" value="NO" checked> NO</label>
           </div>
           <div></div>
-          <div class="form-group"><input type="text" id="fi_num_prestamo" placeholder="N° de Préstamo vigente"></div>
-          <div class="form-group"><input type="number" id="fi_deuda" step="0.01" placeholder="Deuda a la fecha préstamo anterior (S/)"></div>
+          <div class="form-group"><input type="text" id="fi_num_prestamo" placeholder="NÂ° de PrÃ©stamo vigente"></div>
+          <div class="form-group"><input type="number" id="fi_deuda" step="0.01" placeholder="Deuda a la fecha prÃ©stamo anterior (S/)"></div>
           <div class="form-group"><input type="number" id="fi_monto_neto" step="0.01" placeholder="Monto neto a desembolsar (S/)"></div>
         </div>
         <div style="display:flex; justify-content:center; margin-top:12px;">
@@ -121,4 +120,5 @@
 @push('scripts')
 <script src="{{ asset('js/request.js') }}" defer></script>
 @endpush
+
 
