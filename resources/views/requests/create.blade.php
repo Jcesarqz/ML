@@ -5,30 +5,34 @@
   <div class="card">
     <div class="card-header" style="background:#3e4e87;color:#fff">Registro de Solicitud</div>
     <div class="card-body">
-            <div class="form-grid" style="grid-template-columns:1fr; row-gap:12px;">
+                  <div class="form-grid" style="grid-template-columns:1fr; row-gap:12px;">
         <div class="form-group" style="grid-column:1 / -1;">
           <strong>SOLICITUD DE PRÉSTAMO Nº</strong>
-          <a href="#" id="sol-num" style="margin-left:6px; color:#2f54eb; text-decoration:underline;"># 1</a>
+          <a href="#" id="sol-num" style="margin-left:8px; color:#2f54eb; text-decoration:underline;"># 1</a>
         </div>
 
-        <div class="form-group" style="grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
-          <div style="display:flex; align-items:center; gap:8px;">
-            <label style="font-weight:600;">Tipo de Préstamo:</label>
-            <label><input type="radio" name="tipo" value="Nuevo" checked> Nuevo</label>
-            <label style="margin-left:6px"><input type="radio" name="tipo" value="Renovación"> Renovación</label>
-          </div>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <label style="font-weight:600;">Fecha de Solicitud:</label>
-            <input type="date" id="sol-fecha" />
+        <div class="form-group" style="grid-column:1 / -1;">
+          <div style="display:grid; grid-template-columns:minmax(420px,1fr) 320px; gap:28px; align-items:center;">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <label style="font-weight:600;">Tipo de Préstamo:</label>
+              <label><input type="radio" name="tipo" value="Nuevo" checked> Nuevo</label>
+              <label><input type="radio" name="tipo" value="Renovación"> Renovación</label>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; justify-content:flex-start;">
+              <label style="font-weight:600;">Fecha de Solicitud:</label>
+              <input type="date" id="sol-fecha" />
+            </div>
           </div>
         </div>
 
-        <div class="form-group" style="grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
-          <label style="font-weight:600;">Modalidad:</label>
-          <label><input type="radio" name="modalidad" value="Clásico" checked> Clásico</label>
-          <label><input type="radio" name="modalidad" value="Convenio"> Convenio</label>
-          <label><input type="radio" name="modalidad" value="PM Compra de Deuda"> PM Compra de Deuda</label>
-          <label><input type="radio" name="modalidad" value="Otro"> Otro</label>
+        <div class="form-group" style="grid-column:1 / -1;">
+          <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:center;">
+            <label style="font-weight:600;">Modalidad:</label>
+            <label><input type="radio" name="modalidad" value="Clásico" checked> Clásico</label>
+            <label><input type="radio" name="modalidad" value="Convenio"> Convenio</label>
+            <label><input type="radio" name="modalidad" value="PM Compra de Deuda"> PM Compra de Deuda</label>
+            <label><input type="radio" name="modalidad" value="Otro"> Otro</label>
+          </div>
         </div>
 
         <div class="form-group" style="grid-column:1 / -1;">
@@ -120,5 +124,6 @@
 @push('scripts')
 <script src="{{ asset('js/request.js') }}" defer></script>
 @endpush
+
 
 
