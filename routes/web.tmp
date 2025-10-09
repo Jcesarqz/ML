@@ -1,0 +1,11 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\SimulatorController;
+
+Route::get('/', function () {
+    return redirect()->route('simulator.index');
+});
+
+// Simulador de Créditos (UI inicial)
+Route::get('/simulador', [SimulatorController::class, 'index'])->name('simulator.index');
