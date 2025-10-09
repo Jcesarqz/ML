@@ -170,6 +170,7 @@
 <?php $__env->stopPush(); ?>
 
 <?php $__env->startPush('scripts'); ?>
+<script src="<?php echo e(asset('js/clients.js')); ?>" defer></script>
 <?php $__env->stopPush(); ?>
 
 
