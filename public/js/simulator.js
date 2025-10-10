@@ -29,6 +29,18 @@
     const btn = ev.target.closest('.group-toggle');
     if (!btn) return;
     const group = btn.closest('.menu-group');
-    if (group) group.classList.toggle('open');
+    if (!group) return;
+    const submenu = group.querySelector('.submenu');
+    const willOpen = !group.classList.contains('open');
+    group.classList.toggle('open');
+    if (submenu) {
+      // fuerza cálculo para animación
+      submenu.style.maxHeight = willOpen ? submenu.scrollHeight + 'px' : '0px';
+    }
+  });
+
+  // Ajusta alto de submenús abiertos al cargar (para animación correcta)
+  document.querySelectorAll('.menu-group.open .submenu').forEach(el => {
+    el.style.maxHeight = el.scrollHeight + 'px';
   });
 })();

@@ -16,8 +16,8 @@
 .menu-item.group-toggle{width:100%;background:transparent;border:0;color:inherit;cursor:pointer}
 .menu-group .chevron{margin-left:auto;opacity:.7;transition:transform .15s ease}
 .menu-group.open .chevron{transform:rotate(180deg)}
-.submenu{display:none;padding-left:22px}
-.menu-group.open .submenu{display:block}
+.submenu{max-height:0;overflow:hidden;padding-left:22px;transition:max-height .25s ease}
+.menu-group.open .submenu{max-height:420px}
 .menu-item.sub{margin-left:8px;opacity:.9}
 .content{flex:1;display:flex;flex-direction:column}
 .topbar{height:60px;background:#fff;border-bottom:1px solid #e6e6ef;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
