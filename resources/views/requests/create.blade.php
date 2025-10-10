@@ -106,7 +106,7 @@
 
           <!-- Fila 2 -->
           <div class="form-group">
-            <label>Tasa de inter&eacute;s (% anual)</label>
+            <label>Tasa de inter&eacute;s</label>
             <input type="number" id="pr_tasa" step="0.01" min="0" placeholder="">
           </div>
           <div class="form-group">

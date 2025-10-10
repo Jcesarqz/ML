@@ -5,8 +5,11 @@
   const format2 = (n)=> Number(n||0).toLocaleString('es-PE', {minimumFractionDigits:2, maximumFractionDigits:2});
 
   // Fecha por defecto hoy
+  const todayStr = new Date().toISOString().slice(0,10);
   const f = $('#sol-fecha');
-  if (f) f.value = new Date().toISOString().slice(0,10);
+  if (f) f.value = todayStr;
+  const pIniEl = $('#pr_ini');
+  if (pIniEl && !pIniEl.value) pIniEl.value = todayStr;
 
   // Ubigeo
   async function loadDepas(){
@@ -46,23 +49,66 @@
   $('#btn-buscar-cliente')?.addEventListener('click', (e)=> { e.preventDefault(); buscarCliente(); });
 
   // Calcular (cuota francesa aproximada)
-  function calc(){
-    const importe = parseFloat($('#pr_importe').value||'0');
-    const tasaAnual = (parseFloat($('#pr_tasa').value||'0'))/100;
-    const periodo = $('#pr_periodo').value;
-    const n = parseInt($('#pr_plazo').value||'0');
-    if (!(importe>0) || !(tasaAnual>=0) || !(n>0)) return;
-    const perYear = periodo==='Mensual'?12 : periodo==='Quincenal'?24 : periodo==='Semanal'?52 : 360;
-    const i = tasaAnual / perYear; // tasa por periodo
-    let cuota = 0;
-    if (i>0) cuota = importe * (i*Math.pow(1+i,n)) / (Math.pow(1+i,n)-1);
-    else cuota = importe / n;
-    const total = cuota * n;
-    $('#pr_cuota').value = format2(cuota);
-    $('#pr_total').value = format2(total);
-    $('#pr_tea').value = (tasaAnual*100).toFixed(2);
-    $('#pr_tcea').value = (tasaAnual*100).toFixed(2); // placeholder igual a TEA
+  function num(val){
+    const s = String(val ?? '').replace(',', '.');
+    const x = parseFloat(s);
+    return isNaN(x) ? 0 : x;
   }
+
+  function addPeriods(startStr, period, n){
+    if (!startStr) return '';
+    const d = new Date(startStr);
+    if (isNaN(d.getTime())) return '';
+    const out = new Date(d.getTime());
+    if (period === 'Mensual') {
+      out.setMonth(out.getMonth() + n);
+    } else if (period === 'Quincenal') {
+      out.setDate(out.getDate() + 15*n);
+    } else if (period === 'Semanal') {
+      out.setDate(out.getDate() + 7*n);
+    } else { // Diario
+      out.setDate(out.getDate() + n);
+    }
+    const yyyy = out.getFullYear();
+    const mm = String(out.getMonth()+1).padStart(2,'0');
+    const dd = String(out.getDate()).padStart(2,'0');
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
+  function calc(){
+    const importe = num($('#pr_importe').value);
+    const tasaPct = num($('#pr_tasa').value); // tasa directa sobre el préstamo
+    const periodo = $('#pr_periodo').value;
+    const n = parseInt(($('#pr_plazo').value||'0').toString(), 10);
+    if (!(importe>0) || !(tasaPct>=0) || !(n>0)) return;
+
+    // Interés directo: interés = capital * (tasa%/100)
+    const interes = importe * (tasaPct/100);
+    const total = importe + interes;
+    const cuota = total / n;
+
+    $('#pr_cuota').value = cuota.toFixed(2);
+    $('#pr_total').value = total.toFixed(2);
+    // Fechas
+    const iniStr = $('#pr_ini').value || todayStr;
+    const finStr = addPeriods(iniStr, periodo, n);
+    if (finStr) $('#pr_ult').value = finStr;
+    // No llenar TEA/TCEA automáticamente
+    $('#pr_tea').value = '';
+    $('#pr_tcea').value = '';
+  }
+
+  // Actualizar fecha fin cuando cambie inicio/periodo/plazo
+  ['pr_ini','pr_periodo','pr_plazo'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('change', () => {
+      const ini = $('#pr_ini').value || todayStr;
+      const per = $('#pr_periodo').value;
+      const n = parseInt(($('#pr_plazo').value||'0').toString(), 10);
+      const fin = addPeriods(ini, per, isNaN(n)?0:n);
+      if (fin) $('#pr_ult').value = fin;
+    });
+  });
   $('#btn-calcular')?.addEventListener('click', (e)=> { e.preventDefault(); calc(); });
 
   // Enviar
