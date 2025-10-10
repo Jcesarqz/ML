@@ -39,7 +39,7 @@
             <a href="#" class="menu-item disabled">
                 <span class="icon">🗃️</span><span>Caja</span>
             </a>
-            <div class="menu-group open">
+            <div class="menu-group {{ request()->routeIs('collab.*') ? 'open' : '' }}">
                 <button class="menu-item group-toggle" data-toggle="submenu">
                     <span class="icon">👥</span>
                     <span>Colaboradores</span>
@@ -50,7 +50,7 @@
                     <a href="{{ route('collab.client_provider') }}" class="menu-item sub {{ request()->routeIs('collab.client_provider') ? 'active' : '' }}">Cliente - Proveedor</a>
                 </div>
             </div>
-            <div class="menu-group open">
+            <div class="menu-group {{ request()->routeIs('config.*') ? 'open' : '' }}">
                 <button class="menu-item group-toggle" data-toggle="submenu">
                     <span class="icon">⚙️</span>
                     <span>Configuración</span>
@@ -65,7 +65,7 @@
                     <a href="{{ route('config.empresa') }}" class="menu-item sub {{ request()->routeIs('config.empresa') ? 'active' : '' }}">Empresa</a>
                 </div>
             </div>
-            <div class="menu-group open">
+            <div class="menu-group {{ request()->routeIs('agencies.*') ? 'open' : '' }}">
                 <button class="menu-item group-toggle" data-toggle="submenu">
                     <span class="icon">🏢</span>
                     <span>Agencias</span>

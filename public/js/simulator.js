@@ -23,5 +23,12 @@
   });
 
   console.log('simulator.js (minimal) activo');
-})();
 
+  // Toggle de grupos del sidebar
+  document.addEventListener('click', (ev) => {
+    const btn = ev.target.closest('.group-toggle');
+    if (!btn) return;
+    const group = btn.closest('.menu-group');
+    if (group) group.classList.toggle('open');
+  });
+})();
